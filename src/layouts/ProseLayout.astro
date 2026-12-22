@@ -1,21 +1,23 @@
 ---
-/** Layout for Markdown pages in src/pages/*.md. Set `title`, `eyebrow` and `description` in front matter. */
+/** Layout for Markdown pages in src/pages/*.md. Set `title` and `description` in front matter. */
 import BaseLayout from './BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 
 interface Props {
-  frontmatter: { title: string; eyebrow?: string; description?: string };
+  frontmatter: { title: string; description?: string };
 }
-const { title, eyebrow, description } = Astro.props.frontmatter;
+const { title, description } = Astro.props.frontmatter;
 ---
 
 <BaseLayout title={title} description={description}>
-  <PageHero title={title} eyebrow={eyebrow} subtitle={description} />
+  <PageHero title={title} subtitle={description} />
   <section class="py-14 sm:py-20">
-    <article
-      class="container-page prose prose-lg max-w-3xl prose-headings:font-display prose-headings:uppercase prose-h2:text-4xl prose-h3:text-2xl prose-a:text-sky-deep prose-a:underline-offset-4 prose-code:rounded prose-code:bg-rice-200 prose-code:px-1.5 prose-code:py-0.5 prose-code:font-medium prose-code:before:content-none prose-code:after:content-none prose-img:rounded-2xl prose-img:shadow-md"
-    >
-      <slot />
-    </article>
+    <div class="container-page">
+      <article
+        class="prose prose-xl mx-auto max-w-3xl rounded-lg bg-white px-6 py-10 text-ink sm:px-12 sm:py-14 prose-headings:font-brand prose-headings:font-normal prose-h2:text-4xl prose-h3:text-2xl prose-p:text-slate prose-li:text-slate prose-a:text-sky-ink prose-a:underline-offset-4 prose-strong:text-ink prose-code:rounded prose-code:bg-sakura/50 prose-code:px-1.5 prose-code:py-0.5 prose-code:font-normal prose-code:text-ink prose-code:before:content-none prose-code:after:content-none prose-img:rounded-2xl"
+      >
+        <slot />
+      </article>
+    </div>
   </section>
 </BaseLayout>

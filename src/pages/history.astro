@@ -4,35 +4,29 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 
+// Oldest first, each season followed by its offseason.
 const entries = (await getCollection('history')).sort(
-  (a, b) => b.data.year - a.data.year || Number(b.data.offseason) - Number(a.data.offseason),
+  (a, b) => a.data.year - b.data.year || Number(a.data.offseason) - Number(b.data.offseason),
 );
 ---
 
 <BaseLayout title="History" description="A timeline of Sushi Squad 7461's seasons, milestones and awards since 2019.">
-  <PageHero eyebrow="Since 2019" title="Our history" subtitle="A brief timeline of our milestones and achievements, season by season." />
+  <PageHero title="History" subtitle="A brief timeline of our milestones and achievements." />
 
   <section class="py-16 sm:py-24">
-    <ol class="container-page relative max-w-4xl">
-      <span class="absolute top-2 bottom-2 left-[calc(1.25rem+7px)] w-px bg-gradient-to-b from-sky via-salmon to-mint sm:left-[calc(2rem+7px)]" aria-hidden="true"></span>
+    <ol class="timeline container-page relative">
       {
-        entries.map((e) => (
-          <li class="relative pb-10 pl-10 last:pb-0 sm:pl-14">
-            <span
-              class:list={[
-                'absolute top-2 left-0 size-[15px] rounded-full ring-4 ring-rice',
-                e.data.offseason ? 'border-2 border-salmon bg-rice' : 'bg-sky',
-              ]}
-              aria-hidden="true"
-            />
-            <article class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-ink/5 sm:p-8">
-              <h2 class:list={['text-3xl font-bold uppercase', e.data.offseason && 'text-ink/80']}>{e.data.title}</h2>
-              <p class="mt-3 leading-relaxed text-ink-muted">{e.data.body}</p>
+        entries.map((e, i) => (
+          <li class:list={['timeline-item relative pb-10 last:pb-0', i % 2 === 0 ? 'is-left' : 'is-right']}>
+            <span class:list={['timeline-dot', e.data.offseason ? 'border-salmon' : 'border-sky']} aria-hidden="true" />
+            <article class="timeline-card rounded-lg bg-white p-6 text-ink sm:p-8">
+              <h2 class="text-4xl">{e.data.title}</h2>
+              <p class="mt-3 text-xl text-slate">{e.data.body}</p>
               {e.data.awards.length > 0 && (
                 <ul class="mt-5 flex flex-wrap gap-2">
                   {e.data.awards.map((a) => (
-                    <li class="inline-flex items-center gap-1.5 rounded-full bg-rice-200 px-3 py-1 text-xs font-semibold text-ink">
-                      <Icon name="trophy" size={14} class="text-salmon-deep" />
+                    <li class:list={['inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-0.5 text-lg leading-snug', e.data.offseason ? 'border-salmon' : 'border-sky']}>
+                      <Icon name="trophy" size={16} />
                       {a}
                     </li>
                   ))}
@@ -45,3 +39,77 @@ const entries = (await getCollection('history')).sort(
     </ol>
   </section>
 </BaseLayout>
+
+<style>
+  /* A white spine down the middle on desktop and down the left on mobile, as on the original site. */
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(1.25rem + 11px);
+    width: 6px;
+    background: #fff;
+  }
+  .timeline-item {
+    padding-left: 3.5rem;
+  }
+  .timeline-dot {
+    position: absolute;
+    top: 1.75rem;
+    left: 0.25rem;
+    width: 28px;
+    height: 28px;
+    border-width: 5px;
+    border-radius: 9999px;
+    background: #fff;
+    z-index: 1;
+  }
+  .timeline-card {
+    position: relative;
+  }
+  /* The little arrow pointing from each card to the spine */
+  .timeline-card::before {
+    content: '';
+    position: absolute;
+    top: 2rem;
+    left: -10px;
+    border: 10px solid transparent;
+    border-left: 0;
+    border-right-color: #fff;
+  }
+
+  @media (min-width: 768px) {
+    .timeline::before {
+      left: calc(50% - 3px);
+    }
+    .timeline-item {
+      width: 50%;
+      padding-left: 0;
+    }
+    .timeline-item.is-left {
+      padding-right: 3rem;
+    }
+    .timeline-item.is-right {
+      margin-left: 50%;
+      padding-left: 3rem;
+    }
+    .timeline-item.is-left .timeline-dot {
+      left: auto;
+      right: -14px;
+    }
+    .timeline-item.is-right .timeline-dot {
+      left: -14px;
+    }
+    .timeline-item.is-left .timeline-card::before {
+      left: auto;
+      right: -10px;
+      border-left: 10px solid #fff;
+      border-right: 0;
+    }
+    /* Pull the cards together so the zig-zag stays compact */
+    .timeline-item + .timeline-item {
+      margin-top: -4rem;
+    }
+  }
+</style>

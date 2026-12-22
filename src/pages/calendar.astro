@@ -6,10 +6,12 @@ import { site } from '../data/site';
 ---
 
 <BaseLayout title="Calendar" description="Sushi Squad's team calendar, in case you need to know when events and meetings are!">
-  <PageHero eyebrow="Schedule" title="Team calendar" subtitle="Meetings, events and competitions.">
-    <a href={site.links.calendar} target="_blank" rel="noopener" class="btn-ghost mt-8">
-      <Icon name="calendar" size={18} /> Open in Google Calendar
-    </a>
+  <PageHero title="Calendar" subtitle="Meetings, events and competitions.">
+    <p class="mt-8 text-right">
+      <a href={site.links.calendar} target="_blank" rel="noopener" class="btn">
+        <Icon name="calendar" size={20} /> Open in Google Calendar
+      </a>
+    </p>
   </PageHero>
 
   <section class="py-12 sm:py-16">
@@ -17,7 +19,7 @@ import { site } from '../data/site';
       <iframe
         src={site.links.calendar}
         title="Sushi Squad team calendar"
-        class="h-[75vh] min-h-[32rem] w-full rounded-2xl border-0 bg-white shadow-sm ring-1 ring-ink/5"
+        class="h-[75vh] min-h-[32rem] w-full rounded-lg border-0 bg-white"
         loading="lazy"></iframe>
     </div>
   </section>

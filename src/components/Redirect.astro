@@ -24,11 +24,11 @@ const { to, title, description } = Astro.props;
     <link rel="canonical" href={to} />
     <link rel="icon" href="/tamago.svg" type="image/svg+xml" />
   </head>
-  <body class="grid min-h-screen place-items-center bg-nori p-6 text-center text-white">
+  <body class="bg-sushi grid min-h-screen place-items-center p-6 text-center text-white">
     <div>
       <img src="/tamago.svg" alt="" width="88" height="44" class="mx-auto h-11 w-auto" />
       <p class="mt-6 text-white/70">Taking you to the {title.replace(/^Sushi Squad /, '')}…</p>
-      <a href={to} class="btn-primary mt-6">Continue</a>
+      <a href={to} class="btn mt-6">Continue</a>
     </div>
   </body>
 </html>

@@ -1,7 +1,6 @@
 ---
 layout: ../layouts/ProseLayout.astro
 title: Programming onboarding
-eyebrow: For members
 description: Everything new programmers need to get up to speed with Kotlin, Git and WPILib.
 ---
 

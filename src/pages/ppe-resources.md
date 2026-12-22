@@ -1,7 +1,6 @@
 ---
 layout: ../layouts/ProseLayout.astro
 title: PPE resources
-eyebrow: Community
 description: How to make face shields with common robotics materials.
 ---
 

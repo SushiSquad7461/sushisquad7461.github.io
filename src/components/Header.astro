@@ -4,25 +4,24 @@ import { nav, site } from '../data/site';
 
 const current = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 const isActive = (href: string) => !href.includes('#') && href === current;
+const external = (href: string) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
 ---
 
-<header class="sticky top-0 z-50 border-b border-white/10 bg-nori/85 text-white backdrop-blur-lg">
+<header class="sticky top-0 z-50 bg-black text-white">
   <nav class="container-page flex h-16 items-center justify-between gap-6" aria-label="Main">
-    <a href="/" class="group flex items-center gap-3" aria-label="Sushi Squad home">
-      <img src="/tamago.svg" alt="" width="44" height="22" class="h-6 w-auto transition group-hover:-rotate-6" />
-      <span class="font-brand text-xl leading-none tracking-wide">Sushi Squad <span class="text-sky">7461</span></span>
+    <a href="/" class="group flex items-center gap-4">
+      <img src="/tamago.svg" alt="" width="60" height="30" class="h-8 w-auto transition group-hover:-rotate-6" />
+      <span class="font-brand text-2xl leading-none">Sushi Squad 7461</span>
     </a>
 
-    <ul class="hidden items-center gap-1 md:flex">
+    <ul class="hidden items-center gap-7 lg:flex">
       {
         nav.map((item) => (
           <li>
             <a
               href={item.href}
-              class:list={[
-                'rounded-full px-3 py-2 text-sm font-medium transition hover:bg-white/10 hover:text-white',
-                isActive(item.href) ? 'text-sky' : 'text-white/75',
-              ]}
+              {...external(item.href)}
+              class:list={['text-lg tracking-wide uppercase transition hover:text-sky', isActive(item.href) ? 'text-sky' : 'text-white']}
               aria-current={isActive(item.href) ? 'page' : undefined}
             >
               {item.label}
@@ -30,58 +29,50 @@ const isActive = (href: string) => !href.includes('#') && href === current;
           </li>
         ))
       }
-      <li>
-        <a href={site.links.shop} target="_blank" rel="noopener" class="rounded-full px-3 py-2 text-sm font-medium text-white/75 transition hover:bg-white/10 hover:text-white">
-          Shop
-        </a>
-      </li>
-    </ul>
-
-    <div class="hidden md:block">
       {
-        site.recruiting.open ? (
-          <a href={site.recruiting.formUrl} class="btn-accent px-5 py-2 text-sm">Join us</a>
-        ) : (
-          <a href={site.links.donate} target="_blank" rel="noopener" class="btn-primary px-5 py-2 text-sm">
-            <Icon name="heart" size={16} /> Donate
-          </a>
+        site.recruiting.open && (
+          <li>
+            <a href={site.recruiting.formUrl} class="text-lg tracking-wide text-sky uppercase transition hover:text-white">
+              Join us!
+            </a>
+          </li>
         )
       }
-    </div>
+    </ul>
 
     <button
       type="button"
-      class="-mr-2 rounded-full p-2 text-white/80 hover:bg-white/10 md:hidden"
+      class="-mr-2 rounded-full p-2 text-white hover:text-sky lg:hidden"
       aria-controls="mobile-menu"
       aria-expanded="false"
       data-menu-toggle
     >
       <span class="sr-only">Open menu</span>
-      <Icon name="menu" size={24} class="menu-open" />
-      <Icon name="close" size={24} class="menu-close hidden" />
+      <Icon name="menu" size={28} class="menu-open" />
+      <Icon name="close" size={28} class="menu-close hidden" />
     </button>
   </nav>
 
-  <div id="mobile-menu" class="hidden border-t border-white/10 md:hidden" data-menu>
-    <ul class="container-page flex flex-col gap-1 py-4">
+  <div id="mobile-menu" class="hidden border-t-4 border-sky lg:hidden" data-menu>
+    <ul class="container-page flex flex-col py-3">
       {
         nav.map((item) => (
           <li>
-            <a href={item.href} class="block rounded-lg px-3 py-3 text-base font-medium text-white/85 hover:bg-white/10">
+            <a href={item.href} {...external(item.href)} class="block py-3 text-xl tracking-wide uppercase hover:text-sky">
               {item.label}
             </a>
           </li>
         ))
       }
-      <li>
-        <a href={site.links.shop} target="_blank" rel="noopener" class="block rounded-lg px-3 py-3 text-base font-medium text-white/85 hover:bg-white/10">Shop</a>
-      </li>
-      <li class="mt-2 flex gap-3 px-3">
-        {site.recruiting.open && <a href={site.recruiting.formUrl} class="btn-accent flex-1">Join us</a>}
-        <a href={site.links.donate} target="_blank" rel="noopener" class="btn-primary flex-1">
-          <Icon name="heart" size={16} /> Donate
-        </a>
-      </li>
+      {
+        site.recruiting.open && (
+          <li>
+            <a href={site.recruiting.formUrl} class="block py-3 text-xl tracking-wide text-sky uppercase">
+              Join us!
+            </a>
+          </li>
+        )
+      }
     </ul>
   </div>
 </header>

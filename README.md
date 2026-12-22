@@ -44,8 +44,13 @@ src/
 public/         copied to the site unchanged
 ```
 
-Brand colors are defined once in `src/styles/global.css` (`sky`, `salmon`, `mint`, `sakura`,
-`nori`, `rice`) and used as Tailwind classes, e.g. `bg-sky` or `text-salmon`.
+Brand colors and fonts are defined once in `src/styles/global.css` and used as Tailwind classes:
+
+- Colors: `sky`, `salmon`, `sakura`, `mint`, `ink` (near-black text), `slate` (grey text) and
+  `sky-ink` (a darker sky for links on white), e.g. `bg-sky` or `text-salmon`.
+- Fonts: `font-sans` is Mohave (body text), `font-brand` is Sushi Sans (headings).
+- Helpers: `bg-sushi` (the black maki pattern background), `container-page` (page width and
+  padding), `btn` (black pill button with a sky border) and `btn-solid` (filled sky button).
 
 ## Deploying
 

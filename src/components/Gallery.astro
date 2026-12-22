@@ -1,4 +1,5 @@
 ---
+/** One-photo-at-a-time carousel with prev/next buttons and dots. Swipe works on touch screens. */
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import type { ImageMetadata } from 'astro';
@@ -10,45 +11,51 @@ interface Props {
 const { images, label } = Astro.props;
 ---
 
-<div class="relative" data-gallery>
-  <ul
-    class="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-    aria-label={label}
-    tabindex="0"
-    data-track
-  >
+<div class="relative" data-gallery role="region" aria-roledescription="carousel" aria-label={label}>
+  <ul class="flex snap-x snap-mandatory overflow-x-auto rounded-3xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-track>
     {
       images.map((img, i) => (
-        <li class="w-[85%] shrink-0 snap-center sm:w-[60%] lg:w-[46%]">
+        <li class="w-full shrink-0 snap-center" aria-label={`Photo ${i + 1} of ${images.length}`}>
           <Image
             src={img.src}
             alt={img.alt}
-            width={1200}
-            widths={[480, 800, 1200]}
-            sizes="(min-width: 1024px) 560px, (min-width: 640px) 60vw, 85vw"
-            class="aspect-[4/3] w-full rounded-2xl object-cover shadow-xl shadow-nori/10"
-            loading={i < 2 ? 'eager' : 'lazy'}
+            width={1100}
+            widths={[480, 800, 1100]}
+            sizes="(min-width: 1024px) 540px, 90vw"
+            class="aspect-[4/3] w-full object-cover"
+            loading={i === 0 ? 'eager' : 'lazy'}
           />
         </li>
       ))
     }
   </ul>
-  <div class="mt-4 flex justify-end gap-2">
-    <button type="button" class="rounded-full border border-ink/15 p-3 transition hover:border-ink hover:bg-ink hover:text-white" aria-label="Previous photo" data-prev>
-      <Icon name="chevron-left" />
-    </button>
-    <button type="button" class="rounded-full border border-ink/15 p-3 transition hover:border-ink hover:bg-ink hover:text-white" aria-label="Next photo" data-next>
-      <Icon name="chevron-right" />
-    </button>
+
+  <button type="button" class="absolute top-1/2 left-3 -translate-y-1/2 rounded-full bg-black/70 p-2 text-white transition hover:bg-black hover:text-sky" aria-label="Previous photo" data-prev>
+    <Icon name="chevron-left" size={24} />
+  </button>
+  <button type="button" class="absolute top-1/2 right-3 -translate-y-1/2 rounded-full bg-black/70 p-2 text-white transition hover:bg-black hover:text-sky" aria-label="Next photo" data-next>
+    <Icon name="chevron-right" size={24} />
+  </button>
+
+  <div class="mt-4 flex justify-center gap-2" data-dots>
+    {images.map((_, i) => <button type="button" class="h-1.5 w-7 rounded-full bg-white/30 transition aria-[current=true]:bg-sky" aria-label={`Show photo ${i + 1}`} aria-current={i === 0 ? 'true' : 'false'} />)}
   </div>
 </div>
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gallery) => {
     const track = gallery.querySelector<HTMLElement>('[data-track]');
+    const dots = [...gallery.querySelectorAll<HTMLButtonElement>('[data-dots] button')];
     if (!track) return;
-    const step = () => (track.firstElementChild as HTMLElement | null)?.offsetWidth ?? track.clientWidth;
-    gallery.querySelector('[data-prev]')?.addEventListener('click', () => track.scrollBy({ left: -step() }));
-    gallery.querySelector('[data-next]')?.addEventListener('click', () => track.scrollBy({ left: step() }));
+    const count = track.children.length;
+    const index = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go = (i: number) => track.scrollTo({ left: ((i + count) % count) * track.clientWidth, behavior: 'smooth' });
+    gallery.querySelector('[data-prev]')?.addEventListener('click', () => go(index() - 1));
+    gallery.querySelector('[data-next]')?.addEventListener('click', () => go(index() + 1));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => go(i)));
+    track.addEventListener('scroll', () => {
+      const i = index();
+      dots.forEach((dot, j) => dot.setAttribute('aria-current', String(i === j)));
+    }, { passive: true });
   });
 </script>

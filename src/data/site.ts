@@ -40,6 +40,7 @@ export const site = {
 /** Main navigation. `href` values starting with `/#` jump to a home page section. */
 export const nav = [
   { label: 'About', href: '/#about' },
+  { label: 'Shop', href: site.links.shop },
   { label: 'Sponsors', href: '/#sponsors' },
   { label: 'History', href: '/history' },
   { label: 'Resources', href: '/resources' },

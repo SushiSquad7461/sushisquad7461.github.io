@@ -1,5 +1,4 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/inter';
 @plugin '@tailwindcss/typography';
 
 /* Brand fonts (self-hosted from /public/fonts) */
@@ -29,34 +28,18 @@
 }
 
 @theme {
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Mohave', 'Inter Variable', ui-sans-serif, sans-serif;
+  /* Mohave carries all running text and the nav; Sushi Sans is for headings and the wordmark. */
+  --font-sans: 'Mohave', ui-sans-serif, system-ui, sans-serif;
   --font-brand: 'Sushi Sans', 'Mohave', ui-sans-serif, sans-serif;
 
-  /* Brand palette */
-  --color-sky: #56cbf9; /* primary — tamago blue */
-  --color-sky-deep: #0b7fb0; /* sky dark enough for text on light backgrounds */
-  --color-salmon: #ff729f; /* accent */
-  --color-salmon-deep: #d63a6c;
+  /* Brand palette, carried over from the original site */
+  --color-salmon: #ff729f; /* hero pink */
+  --color-sky: #56cbf9; /* curves, buttons, links */
+  --color-sakura: #fcd6f6; /* maki pink */
   --color-mint: #81f4e1;
-  --color-sakura: #fcd6f6;
-
-  /* Neutrals */
-  --color-nori: #0c1118; /* darkest surface */
-  --color-nori-800: #141b25;
-  --color-nori-700: #1d2633;
-  --color-nori-600: #2a3544;
-  --color-rice: #faf8f4; /* page background */
-  --color-rice-200: #f1ede6;
-  --color-ink: #1a1f27; /* body text on light */
-  --color-ink-muted: #5a6472;
-
-  --animate-marquee: marquee 40s linear infinite;
-  @keyframes marquee {
-    to {
-      transform: translateX(-50%);
-    }
-  }
+  --color-ink: #212122; /* text on white */
+  --color-slate: #4f4f4f; /* muted text, button hover */
+  --color-sky-ink: #0a7fae; /* sky dark enough for links on white */
 }
 
 @layer base {
@@ -65,41 +48,41 @@
     scroll-padding-top: 5rem;
   }
   body {
-    @apply bg-rice font-sans text-ink antialiased;
+    @apply bg-black font-sans text-lg leading-relaxed text-white antialiased;
   }
   h1,
   h2,
   h3 {
-    @apply font-display tracking-tight;
+    @apply font-brand leading-tight font-normal;
   }
   ::selection {
-    @apply bg-sky/40;
+    @apply bg-sky text-black;
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-sky;
   }
 }
 
+/* The tiled sushi pattern on black that sat behind the original site. */
+@utility bg-sushi {
+  background-color: #000;
+  background-image: url('/images/maki-pattern.svg');
+  background-size: 150px auto;
+  background-repeat: repeat;
+}
+
 @utility container-page {
   @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
 }
-@utility eyebrow {
-  @apply font-display text-sm font-bold tracking-[0.2em] uppercase;
-}
+
+/* Black pill with a sky outline: the original hero button. */
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition duration-200;
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-sky bg-black px-8 py-3 text-xl text-sky transition duration-300 hover:border-black hover:bg-slate hover:text-white;
 }
-@utility btn-primary {
-  @apply btn bg-sky text-nori hover:-translate-y-0.5 hover:bg-white hover:shadow-lg hover:shadow-sky/30;
-}
-@utility btn-accent {
-  @apply btn bg-salmon text-nori hover:-translate-y-0.5 hover:bg-sakura hover:shadow-lg hover:shadow-salmon/30;
-}
-@utility btn-ghost {
-  @apply btn border border-white/25 text-white hover:border-white/60 hover:bg-white/10;
-}
-@utility btn-dark {
-  @apply btn bg-nori text-white hover:-translate-y-0.5 hover:bg-nori-700;
+
+/* Sky-filled variant, for the one action that matters most in a section. */
+@utility btn-solid {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-sky bg-sky px-8 py-3 text-xl text-black transition duration-300 hover:border-black hover:bg-black hover:text-sky;
 }
 
 @media (prefers-reduced-motion: reduce) {

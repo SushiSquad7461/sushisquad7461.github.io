@@ -1,17 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import maki from '../assets/brand/maki.png';
-import { Image } from 'astro:assets';
+import PageHero from '../components/PageHero.astro';
 ---
 
 <BaseLayout title="Page not found">
-  <section class="bg-nori py-24 text-center text-white sm:py-32">
-    <div class="container-page">
-      <Image src={maki} alt="" width={320} class="mx-auto h-36 w-auto -rotate-6" />
-      <p class="eyebrow mt-8 text-salmon">Error 404</p>
-      <h1 class="mt-3 text-5xl font-bold uppercase sm:text-6xl">This roll got lost</h1>
-      <p class="mx-auto mt-4 max-w-md text-white/70">We couldn't find the page you were looking for. It may have moved.</p>
-      <a href="/" class="btn-primary mt-8">Back to home</a>
-    </div>
-  </section>
+  <PageHero title="Page not found" subtitle="We couldn't find that page. It may have moved.">
+    <p class="mt-8 text-right"><a href="/" class="btn">Back to home</a></p>
+  </PageHero>
 </BaseLayout>

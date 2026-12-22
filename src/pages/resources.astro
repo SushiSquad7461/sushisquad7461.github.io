@@ -35,15 +35,15 @@ const groups = [
 ---
 
 <BaseLayout title="Resources" description="Onboarding, safety, documentation and other resources from Sushi Squad 7461.">
-  <PageHero eyebrow="Toolbox" title="Resources" subtitle="Onboarding guides, team links, and the documentation we've shared with the FRC community." />
+  <PageHero title="Resources" subtitle="Guides, team links, and the documentation we've shared with the FRC community." />
 
   <section class="py-16 sm:py-24">
     <div class="container-page space-y-14">
       {
         groups.map((g) => (
           <div>
-            <h2 class="eyebrow mb-5 text-ink-muted">{g.title}</h2>
-            <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <h2 class="mb-6 text-4xl">{g.title}</h2>
+            <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {g.items.map((item) => {
                 const external = item.href.startsWith('http');
                 return (
@@ -51,13 +51,13 @@ const groups = [
                     <a
                       href={item.href}
                       {...(external ? { target: '_blank', rel: 'noopener' } : {})}
-                      class="group flex h-full flex-col rounded-2xl bg-white p-6 shadow-sm ring-1 ring-ink/5 transition hover:-translate-y-1 hover:shadow-lg hover:ring-sky/40"
+                      class="group flex h-full flex-col rounded-lg border-2 border-transparent bg-white p-6 text-ink transition hover:border-sky"
                     >
                       <span class="flex items-start justify-between gap-4">
-                        <span class="text-xl font-bold uppercase font-display">{item.label}</span>
-                        <Icon name={external ? 'external' : 'arrow-right'} size={18} class="mt-1 shrink-0 text-ink/30 transition group-hover:text-sky-deep" />
+                        <span class="font-brand text-2xl leading-tight">{item.label}</span>
+                        {external && <Icon name="external" size={20} class="mt-1 shrink-0 text-slate group-hover:text-sky-ink" />}
                       </span>
-                      <span class="mt-2 text-sm text-ink-muted">{item.desc}</span>
+                      <span class="mt-2 text-lg text-slate">{item.desc}</span>
                     </a>
                   </li>
                 );
