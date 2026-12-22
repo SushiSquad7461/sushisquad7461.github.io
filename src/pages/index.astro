@@ -7,7 +7,15 @@ import Sponsors from '../components/Sponsors.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
 
-import robot from '../assets/photos/robot.jpg';
+import heroRobot from '../assets/photos/shiro-saba-match.jpg';
+import teamRocket from '../assets/photos/2026-team-rocket-engine.jpg';
+import teamHangar from '../assets/photos/2026-team-hangar.jpg';
+import outreachTent from '../assets/photos/2026-outreach-tent.jpg';
+import match2026 from '../assets/photos/2026-match.jpg';
+import robotArt from '../assets/photos/2026-robot-art.jpg';
+import pitTeam from '../assets/photos/2026-pit-team.jpg';
+import teamDinner from '../assets/photos/2026-team-dinner.jpg';
+import robotDisplay from '../assets/photos/2026-robot-display.jpg';
 import team1 from '../assets/photos/team-1.jpg';
 import team2 from '../assets/photos/team-2.jpg';
 import team3 from '../assets/photos/team-3.jpg';
@@ -16,12 +24,21 @@ import team5 from '../assets/photos/team-5.jpg';
 import team6 from '../assets/photos/team-6.jpg';
 import team7 from '../assets/photos/team-7.jpg';
 
+// Newest first. The 2026 photos came from the team's website group chat.
 const photos = [
+  { src: teamRocket, alt: 'The team with our 2026 robot and team 1983\'s robot next to a rocket engine' },
+  { src: match2026, alt: 'Shiro Saba picking up balls during a match' },
+  { src: outreachTent, alt: 'Visitors at the Sushi Squad tent at an outreach event' },
+  { src: robotArt, alt: 'The hand-painted side panel of Shiro Saba, our 2026 robot' },
+  { src: teamHangar, alt: 'Team members in front of an aircraft hangar at an outreach event' },
+  { src: pitTeam, alt: 'Team members talking in the Sushi Squad pit' },
+  { src: robotDisplay, alt: 'Shiro Saba on display under a "For the benefit of Earth" mural' },
+  { src: teamDinner, alt: 'The team out for dinner together' },
+  { src: team5, alt: 'Sushi Squad team photo with the robot' },
   { src: team1, alt: 'Team members watching matches from the stands' },
   { src: team2, alt: 'A team member working on the robot in the pit' },
   { src: team3, alt: 'Team members in Sushi Squad hoodies in the pit' },
   { src: team4, alt: 'Students wiring the robot' },
-  { src: team5, alt: 'Sushi Squad team photo with the robot' },
   { src: team6, alt: 'The 7461 robot on the competition field' },
   { src: team7, alt: 'The Sushi Squad pit booth at a competition' },
 ];
@@ -43,8 +60,8 @@ const contacts = [
         {site.recruiting.open && <a href={site.recruiting.formUrl} class="btn-solid">Join us!</a>}
       </div>
       <Image
-        src={robot}
-        alt="The Sushi Squad 7461 robot on the field"
+        src={heroRobot}
+        alt="Shiro Saba, our 2026 robot, on the field during a match"
         width={1000}
         widths={[480, 720, 1000]}
         sizes="(min-width: 1024px) 560px, 90vw"
@@ -95,6 +112,11 @@ const contacts = [
           </p>
         </div>
         <Sponsors />
+        <p class="mx-auto mt-12 max-w-2xl rounded-3xl bg-sakura/50 px-6 py-5 text-center text-lg text-ink">
+          Ordering parts from <a href="https://www.fabworks.com/" target="_blank" rel="noopener" class="text-sky-ink underline underline-offset-4">Fabworks</a>?
+          Use code <strong class="font-brand tracking-wide">FRC7461</strong> at checkout. Fabworks will donate a percentage of all
+          orders using this code to our team.
+        </p>
       </div>
     </section>
 

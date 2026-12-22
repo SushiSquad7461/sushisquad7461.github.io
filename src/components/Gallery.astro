@@ -37,8 +37,8 @@ const { images, label } = Astro.props;
     <Icon name="chevron-right" size={24} />
   </button>
 
-  <div class="mt-4 flex justify-center gap-2" data-dots>
-    {images.map((_, i) => <button type="button" class="h-1.5 w-7 rounded-full bg-white/30 transition aria-[current=true]:bg-sky" aria-label={`Show photo ${i + 1}`} aria-current={i === 0 ? 'true' : 'false'} />)}
+  <div class="mt-4 flex flex-wrap justify-center gap-2" data-dots>
+    {images.map((_, i) => <button type="button" class="h-1.5 w-5 rounded-full bg-white/30 transition aria-[current=true]:bg-sky" aria-label={`Show photo ${i + 1}`} aria-current={i === 0 ? 'true' : 'false'} />)}
   </div>
 </div>
 
