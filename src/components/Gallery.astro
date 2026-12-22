@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  images: { src: ImageMetadata; alt: string }[];
+  label: string;
+}
+const { images, label } = Astro.props;
+---
+
+<div class="relative" data-gallery>
+  <ul
+    class="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    aria-label={label}
+    tabindex="0"
+    data-track
+  >
+    {
+      images.map((img, i) => (
+        <li class="w-[85%] shrink-0 snap-center sm:w-[60%] lg:w-[46%]">
+          <Image
+            src={img.src}
+            alt={img.alt}
+            width={1200}
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 1024px) 560px, (min-width: 640px) 60vw, 85vw"
+            class="aspect-[4/3] w-full rounded-2xl object-cover shadow-xl shadow-nori/10"
+            loading={i < 2 ? 'eager' : 'lazy'}
+          />
+        </li>
+      ))
+    }
+  </ul>
+  <div class="mt-4 flex justify-end gap-2">
+    <button type="button" class="rounded-full border border-ink/15 p-3 transition hover:border-ink hover:bg-ink hover:text-white" aria-label="Previous photo" data-prev>
+      <Icon name="chevron-left" />
+    </button>
+    <button type="button" class="rounded-full border border-ink/15 p-3 transition hover:border-ink hover:bg-ink hover:text-white" aria-label="Next photo" data-next>
+      <Icon name="chevron-right" />
+    </button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gallery) => {
+    const track = gallery.querySelector<HTMLElement>('[data-track]');
+    if (!track) return;
+    const step = () => (track.firstElementChild as HTMLElement | null)?.offsetWidth ?? track.clientWidth;
+    gallery.querySelector('[data-prev]')?.addEventListener('click', () => track.scrollBy({ left: -step() }));
+    gallery.querySelector('[data-next]')?.addEventListener('click', () => track.scrollBy({ left: step() }));
+  });
+</script>

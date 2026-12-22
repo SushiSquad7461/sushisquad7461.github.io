@@ -1,0 +1,89 @@
+- id: first-washington
+  name: FIRST Washington
+  tier: terabyte
+  url: https://firstwa.org/
+  logo: first_washington_logo.png
+
+- id: ospi
+  name: OSPI
+  tier: terabyte
+  url: https://www.k12.wa.us/
+  logo: ospi_logo.png
+
+- id: gix
+  name: Global Innovation Exchange
+  tier: terabyte
+  url: https://gixnetwork.org/
+  logo: gix_logo.png
+
+- id: gene-haas
+  name: Gene Haas Foundation
+  tier: gigabyte
+  url: https://ghaasfoundation.org/
+  logo: gene_haas_logo.png
+
+- id: boeing
+  name: Boeing
+  tier: gigabyte
+  url: https://www.boeing.com/
+  logo: boeing_logo.png
+
+- id: apple
+  name: Apple
+  tier: gigabyte
+  url: https://www.apple.com/
+  logo: apple_logo.png
+
+- id: spacex
+  name: SpaceX
+  tier: gigabyte
+  url: https://www.spacex.com/
+  logo: spacex_logo.png
+
+- id: bae-systems
+  name: BAE Systems
+  tier: gigabyte
+  url: https://www.baesystems.com/en
+  logo: bae_systems_logo.png
+
+- id: microsoft
+  name: Microsoft
+  tier: megabyte
+  url: https://www.microsoft.com/
+  logo: microsoft_logo.png
+
+- id: onshape
+  name: Onshape
+  tier: megabyte
+  url: https://www.onshape.com/en/
+  logo: onshape_logo.png
+
+- id: notion
+  name: Notion
+  tier: megabyte
+  url: https://www.notion.so/
+  logo: notion_logo.png
+
+- id: fabworks
+  name: Fabworks
+  tier: megabyte
+  url: https://www.fabworks.com/
+  logo: fabworks_logo.png
+
+- id: frc-tees
+  name: FRC Tees
+  tier: megabyte
+  url: https://frctees.com/
+  logo: frc_tees_logo.png
+
+- id: feryok-clarkson
+  name: Feryok & Clarkson
+  tier: megabyte
+  url: https://www.feryokclarkson.com/
+  logo: feryok_clarkson_logo.png
+
+- id: rmfg
+  name: RMFG
+  tier: megabyte
+  url: https://www.rmfg.com
+  logo: rmfg_logo.png

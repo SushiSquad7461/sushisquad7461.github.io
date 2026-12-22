@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const groups = [
+  {
+    title: 'For members',
+    items: [
+      { label: 'Programming onboarding', desc: 'Kotlin, Git and WPILib training for new programmers', href: '/programming-onboarding' },
+      { label: 'Safety manual', desc: 'Shop safety rules every member must know', href: 'https://docs.google.com/document/d/1ReB-0HeO8rGdcyTWvBJYWyBEy8vUJQ3sLEYQ2rIfR94/edit?usp=sharing' },
+      { label: 'New member info form', desc: 'Fill this out when you join', href: 'https://forms.gle/aYGh3tikR7d3vKVA8' },
+      { label: 'Team calendar', desc: 'Meetings, events and competitions', href: '/calendar' },
+    ],
+  },
+  {
+    title: 'For families & mentors',
+    items: [
+      { label: 'Parent hub', desc: 'One stop shop for the families of our members', href: site.links.parentHub },
+      { label: 'Mentor hub', desc: 'For prospective, onboarding and current mentors', href: site.links.mentorHub },
+    ],
+  },
+  {
+    title: 'Community',
+    items: [
+      { label: 'PPE resources', desc: 'How to build face shields with robotics materials', href: '/ppe-resources' },
+      { label: '2019 documentation', desc: 'Our first-season documentation release on Chief Delphi', href: 'https://www.chiefdelphi.com/t/team-7461-documentation-release/360456' },
+      { label: 'Kitbot on Steroids – 2020', desc: 'Our upgraded kitbot design on Chief Delphi', href: 'https://www.chiefdelphi.com/t/team-7461-kitbot-on-steroids-2020-edition/369079' },
+      { label: 'GitHub', desc: 'Our robot code and projects', href: site.links.github },
+      { label: 'Instagram', desc: 'Behind the scenes from the shop and competitions', href: site.links.instagram },
+    ],
+  },
+];
+---
+
+<BaseLayout title="Resources" description="Onboarding, safety, documentation and other resources from Sushi Squad 7461.">
+  <PageHero eyebrow="Toolbox" title="Resources" subtitle="Onboarding guides, team links, and the documentation we've shared with the FRC community." />
+
+  <section class="py-16 sm:py-24">
+    <div class="container-page space-y-14">
+      {
+        groups.map((g) => (
+          <div>
+            <h2 class="eyebrow mb-5 text-ink-muted">{g.title}</h2>
+            <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {g.items.map((item) => {
+                const external = item.href.startsWith('http');
+                return (
+                  <li>
+                    <a
+                      href={item.href}
+                      {...(external ? { target: '_blank', rel: 'noopener' } : {})}
+                      class="group flex h-full flex-col rounded-2xl bg-white p-6 shadow-sm ring-1 ring-ink/5 transition hover:-translate-y-1 hover:shadow-lg hover:ring-sky/40"
+                    >
+                      <span class="flex items-start justify-between gap-4">
+                        <span class="text-xl font-bold uppercase font-display">{item.label}</span>
+                        <Icon name={external ? 'external' : 'arrow-right'} size={18} class="mt-1 shrink-0 text-ink/30 transition group-hover:text-sky-deep" />
+                      </span>
+                      <span class="mt-2 text-sm text-ink-muted">{item.desc}</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

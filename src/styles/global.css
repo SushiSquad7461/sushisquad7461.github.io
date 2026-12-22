@@ -1,0 +1,115 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@plugin '@tailwindcss/typography';
+
+/* Brand fonts (self-hosted from /public/fonts) */
+@font-face {
+  font-family: 'Mohave';
+  src: url('/fonts/Mohave-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Mohave';
+  src: url('/fonts/Mohave-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Mohave';
+  src: url('/fonts/Mohave-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Sushi Sans';
+  src: url('/fonts/Sushi-Sans.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Mohave', 'Inter Variable', ui-sans-serif, sans-serif;
+  --font-brand: 'Sushi Sans', 'Mohave', ui-sans-serif, sans-serif;
+
+  /* Brand palette */
+  --color-sky: #56cbf9; /* primary — tamago blue */
+  --color-sky-deep: #0b7fb0; /* sky dark enough for text on light backgrounds */
+  --color-salmon: #ff729f; /* accent */
+  --color-salmon-deep: #d63a6c;
+  --color-mint: #81f4e1;
+  --color-sakura: #fcd6f6;
+
+  /* Neutrals */
+  --color-nori: #0c1118; /* darkest surface */
+  --color-nori-800: #141b25;
+  --color-nori-700: #1d2633;
+  --color-nori-600: #2a3544;
+  --color-rice: #faf8f4; /* page background */
+  --color-rice-200: #f1ede6;
+  --color-ink: #1a1f27; /* body text on light */
+  --color-ink-muted: #5a6472;
+
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-rice font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+  ::selection {
+    @apply bg-sky/40;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-sky;
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+@utility eyebrow {
+  @apply font-display text-sm font-bold tracking-[0.2em] uppercase;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition duration-200;
+}
+@utility btn-primary {
+  @apply btn bg-sky text-nori hover:-translate-y-0.5 hover:bg-white hover:shadow-lg hover:shadow-sky/30;
+}
+@utility btn-accent {
+  @apply btn bg-salmon text-nori hover:-translate-y-0.5 hover:bg-sakura hover:shadow-lg hover:shadow-salmon/30;
+}
+@utility btn-ghost {
+  @apply btn border border-white/25 text-white hover:border-white/60 hover:bg-white/10;
+}
+@utility btn-dark {
+  @apply btn bg-nori text-white hover:-translate-y-0.5 hover:bg-nori-700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

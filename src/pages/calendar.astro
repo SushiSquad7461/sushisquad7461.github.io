@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout title="Calendar" description="Sushi Squad's team calendar, in case you need to know when events and meetings are!">
+  <PageHero eyebrow="Schedule" title="Team calendar" subtitle="Meetings, events and competitions.">
+    <a href={site.links.calendar} target="_blank" rel="noopener" class="btn-ghost mt-8">
+      <Icon name="calendar" size={18} /> Open in Google Calendar
+    </a>
+  </PageHero>
+
+  <section class="py-12 sm:py-16">
+    <div class="container-page">
+      <iframe
+        src={site.links.calendar}
+        title="Sushi Squad team calendar"
+        class="h-[75vh] min-h-[32rem] w-full rounded-2xl border-0 bg-white shadow-sm ring-1 ring-ink/5"
+        loading="lazy"></iframe>
+    </div>
+  </section>
+</BaseLayout>

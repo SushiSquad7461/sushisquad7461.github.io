@@ -1,0 +1,253 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Gallery from '../components/Gallery.astro';
+import Sponsors from '../components/Sponsors.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+import robot from '../assets/photos/robot.jpg';
+import team1 from '../assets/photos/team-1.jpg';
+import team2 from '../assets/photos/team-2.jpg';
+import team3 from '../assets/photos/team-3.jpg';
+import team4 from '../assets/photos/team-4.jpg';
+import team5 from '../assets/photos/team-5.jpg';
+import team6 from '../assets/photos/team-6.jpg';
+import team7 from '../assets/photos/team-7.jpg';
+import maki from '../assets/brand/maki.png';
+
+const stats = [
+  { value: '2019', label: 'Founded' },
+  { value: '5', label: 'Schools on one team' },
+  { value: '2×', label: 'FIRST Championship' },
+  { value: '8', label: 'Team awards' },
+];
+
+const photos = [
+  { src: team5, alt: 'Sushi Squad team photo with the robot' },
+  { src: team6, alt: 'The 7461 robot on the competition field' },
+  { src: team2, alt: 'A team member working on the robot in the pit' },
+  { src: team3, alt: 'Team members in Sushi Squad hoodies in the pit' },
+  { src: team1, alt: 'Team members watching matches from the stands' },
+  { src: team4, alt: 'Students wiring the robot' },
+  { src: team7, alt: 'The Sushi Squad pit booth at a competition' },
+];
+
+const pillars = [
+  {
+    title: 'Build',
+    body: 'Students design the robot in CAD, then machine, assemble and wire it in time for competition season.',
+    color: 'bg-sky',
+  },
+  {
+    title: 'Code',
+    body: 'The programming subteam writes the robot software, from driver controls to autonomous routines.',
+    color: 'bg-salmon',
+  },
+  {
+    title: 'Share',
+    body: 'We run outreach and fundraising, review other teams’ CAD, and sell merch to keep the team going.',
+    color: 'bg-mint',
+  },
+];
+---
+
+<BaseLayout>
+  <!-- HERO -->
+  <section class="relative overflow-hidden bg-nori text-white">
+    <div class="pointer-events-none absolute -top-40 -left-40 size-[36rem] rounded-full bg-sky/20 blur-3xl"></div>
+    <div class="pointer-events-none absolute right-0 bottom-0 size-[28rem] rounded-full bg-salmon/15 blur-3xl"></div>
+    <div
+      class="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:24px_24px]"
+    >
+    </div>
+
+    <div class="container-page relative grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.1fr_1fr] lg:py-28">
+      <div>
+        <p class="eyebrow flex items-center gap-3 text-sky">
+          <span class="h-px w-8 bg-sky"></span>
+          {site.team} · {site.location}
+        </p>
+        <h1 class="mt-5 font-brand text-6xl leading-[0.95] font-normal sm:text-7xl lg:text-8xl">
+          Sushi<br /><span class="text-sky">Squad</span>
+        </h1>
+        <p class="mt-6 max-w-lg text-lg leading-relaxed text-white/75">
+          A student-led community FIRST Robotics Competition team from Redmond, Washington. Every season we
+          design, build and program a new robot, and compete against teams from across the Pacific Northwest.
+        </p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href="#about" class="btn-primary">Learn more <Icon name="arrow-right" size={18} /></a>
+          <a href={site.links.donate} target="_blank" rel="noopener" class="btn-ghost">
+            <Icon name="heart" size={18} /> Donate
+          </a>
+          {
+            site.recruiting.open && (
+              <a href={site.recruiting.formUrl} class="btn-accent">
+                Join us
+              </a>
+            )
+          }
+        </div>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-md lg:max-w-none">
+        <div class="absolute -inset-3 rotate-3 rounded-[2rem] bg-gradient-to-br from-sky to-salmon opacity-80"></div>
+        <Image
+          src={robot}
+          alt="The Sushi Squad 7461 robot on the field"
+          width={1000}
+          widths={[480, 720, 1000]}
+          sizes="(min-width: 1024px) 520px, 90vw"
+          class="relative aspect-[6/5] w-full rounded-[1.75rem] object-cover shadow-2xl"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div class="absolute -bottom-6 -left-4 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-ink shadow-xl sm:-left-8">
+          <span class="grid size-12 place-items-center rounded-xl bg-nori">
+            <Image src={maki} alt="" width={96} class="h-8 w-auto" />
+          </span>
+          <div>
+            <p class="font-display text-2xl leading-none font-bold">#7461</p>
+            <p class="text-xs text-ink-muted">Rolling since 2019</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="relative border-t border-white/10 bg-nori-800/60">
+      <dl class="container-page grid grid-cols-2 gap-y-6 py-8 md:grid-cols-4">
+        {
+          stats.map((s) => (
+            <div class="flex flex-col gap-1 border-white/10 md:border-l md:pl-6 md:first:border-l-0 md:first:pl-0">
+              <dt class="order-2 text-sm text-white/60">{s.label}</dt>
+              <dd class="order-1 font-display text-4xl font-bold text-white">{s.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="py-20 sm:py-28">
+    <div class="container-page grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+      <div>
+        <p class="eyebrow text-salmon-deep">About us</p>
+        <h2 class="mt-3 text-4xl font-bold uppercase sm:text-5xl">Robots, built by students</h2>
+        <div class="mt-6 space-y-4 text-lg leading-relaxed text-ink-muted">
+          <p>
+            FRC Team 7461 is a high school robotics team based in Redmond, Washington. Each year, we compete in the
+            FIRST Robotics Competition, in which teams of 10 to 100 students build a robot to compete in a game that
+            changes each year.
+          </p>
+          <p>
+            Our team, which includes members from five different schools, is largely student led, and depends on
+            donations and sponsorships to keep running.
+          </p>
+        </div>
+
+        <div class="mt-8 rounded-2xl border border-ink/10 bg-white p-6">
+          <div class="flex items-center gap-2">
+            <span class:list={['size-2.5 rounded-full', site.recruiting.open ? 'bg-mint animate-pulse' : 'bg-salmon']}></span>
+            <p class="font-semibold">{site.recruiting.open ? 'Applications are open!' : 'Recruiting'}</p>
+          </div>
+          <p class="mt-2 text-ink-muted">
+            Membership is open to all students in the greater Redmond area.
+            {!site.recruiting.open && ` ${site.recruiting.closedMessage}`}
+            {' '}Questions? <a href={`mailto:${site.email.general}`} class="font-medium text-sky-deep underline-offset-4 hover:underline">Email us</a>.
+          </p>
+          {
+            site.recruiting.open && (
+              <a href={site.recruiting.formUrl} class="btn-dark mt-4">
+                Apply now <Icon name="arrow-right" size={18} />
+              </a>
+            )
+          }
+        </div>
+      </div>
+
+      <div class="grid content-start gap-4">
+        {
+          pillars.map((p, i) => (
+            <div class="flex gap-5 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-ink/5">
+              <span class={`mt-1 grid size-10 shrink-0 place-items-center rounded-xl ${p.color} font-display text-lg font-bold text-nori`}>
+                0{i + 1}
+              </span>
+              <div>
+                <h3 class="text-2xl font-bold uppercase">{p.title}</h3>
+                <p class="mt-1 text-ink-muted">{p.body}</p>
+              </div>
+            </div>
+          ))
+        }
+        <a href="/history" class="group mt-2 inline-flex items-center gap-2 font-semibold text-sky-deep">
+          See our history and awards
+          <Icon name="arrow-right" size={18} class="transition group-hover:translate-x-1" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="pb-20 sm:pb-28" aria-labelledby="gallery-title">
+    <div class="container-page">
+      <div class="mb-8 flex items-end justify-between gap-6">
+        <div>
+          <p class="eyebrow text-sky-deep">In the pits</p>
+          <h2 id="gallery-title" class="mt-3 text-4xl font-bold uppercase sm:text-5xl">Life on the team</h2>
+        </div>
+      </div>
+      <Gallery images={photos} label="Photos of the team" />
+    </div>
+  </section>
+
+  <!-- SPONSORS -->
+  <section id="sponsors" class="bg-rice-200 py-20 sm:py-28">
+    <!-- Old links pointed at #portfolio; keep that anchor working. -->
+    <span id="portfolio" aria-hidden="true"></span>
+    <div class="container-page">
+      <div class="mb-12 max-w-2xl">
+        <p class="eyebrow text-salmon-deep">Our sponsors</p>
+        <h2 class="mt-3 text-4xl font-bold uppercase sm:text-5xl">Powered by our partners</h2>
+        <p class="mt-4 text-lg text-ink-muted">
+          We are incredibly grateful to the following organizations that keep our team running.
+        </p>
+      </div>
+      <Sponsors />
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-20 sm:py-28">
+    <div class="container-page">
+      <div class="mb-12 max-w-2xl">
+        <p class="eyebrow text-sky-deep">Contact</p>
+        <h2 class="mt-3 text-4xl font-bold uppercase sm:text-5xl">Say hello</h2>
+        <p class="mt-4 text-lg text-ink-muted">Send us a message, follow along on Instagram, or support the team.</p>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <a href={`mailto:${site.email.general}`} class="group rounded-2xl bg-white p-6 shadow-sm ring-1 ring-ink/5 transition hover:-translate-y-1 hover:shadow-lg">
+          <span class="grid size-11 place-items-center rounded-xl bg-sky/15 text-sky-deep"><Icon name="mail" /></span>
+          <h3 class="mt-5 text-xl font-bold uppercase">Email</h3>
+          <p class="mt-1 text-sm break-all text-ink-muted">{site.email.general}</p>
+        </a>
+        <a href={site.links.instagram} target="_blank" rel="noopener" class="group rounded-2xl bg-white p-6 shadow-sm ring-1 ring-ink/5 transition hover:-translate-y-1 hover:shadow-lg">
+          <span class="grid size-11 place-items-center rounded-xl bg-salmon/15 text-salmon-deep"><Icon name="instagram" /></span>
+          <h3 class="mt-5 text-xl font-bold uppercase">Instagram</h3>
+          <p class="mt-1 text-sm text-ink-muted">@sushisquad7461</p>
+        </a>
+        <a href={site.links.shop} target="_blank" rel="noopener" class="group rounded-2xl bg-white p-6 shadow-sm ring-1 ring-ink/5 transition hover:-translate-y-1 hover:shadow-lg">
+          <span class="grid size-11 place-items-center rounded-xl bg-mint/30 text-emerald-700"><Icon name="bag" /></span>
+          <h3 class="mt-5 text-xl font-bold uppercase">Shop</h3>
+          <p class="mt-1 text-sm text-ink-muted">Rep the squad with official merch</p>
+        </a>
+        <a href={site.links.donate} target="_blank" rel="noopener" class="group rounded-2xl bg-nori p-6 text-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+          <span class="grid size-11 place-items-center rounded-xl bg-white/10 text-sky"><Icon name="heart" /></span>
+          <h3 class="mt-5 text-xl font-bold uppercase">Donate</h3>
+          <p class="mt-1 text-sm text-white/65">Help fund our next robot</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

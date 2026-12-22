@@ -1,0 +1,67 @@
+---
+import Icon from './Icon.astro';
+import { nav, site } from '../data/site';
+
+const year = new Date().getFullYear();
+const more = [
+  { label: 'Calendar', href: '/calendar' },
+  { label: 'Parent hub', href: '/parents' },
+  { label: 'Mentor hub', href: '/mentors' },
+  { label: 'Shop', href: site.links.shop },
+  { label: 'Donate', href: site.links.donate },
+];
+---
+
+<footer class="bg-nori text-white/70">
+  <div class="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+    <div>
+      <a href="/" class="flex items-center gap-3 text-white">
+        <img src="/tamago.svg" alt="" width="44" height="22" class="h-6 w-auto" />
+        <span class="font-brand text-xl">Sushi Squad <span class="text-sky">7461</span></span>
+      </a>
+      <p class="mt-4 max-w-sm text-sm leading-relaxed">
+        A student-led community FIRST Robotics Competition team from {site.location}.
+      </p>
+      <div class="mt-5 flex gap-2">
+        <a href={`mailto:${site.email.general}`} class="rounded-full border border-white/15 p-2.5 transition hover:border-sky hover:text-sky" aria-label="Email us">
+          <Icon name="mail" size={18} />
+        </a>
+        <a href={site.links.instagram} target="_blank" rel="noopener" class="rounded-full border border-white/15 p-2.5 transition hover:border-sky hover:text-sky" aria-label="Instagram">
+          <Icon name="instagram" size={18} />
+        </a>
+        <a href={site.links.github} target="_blank" rel="noopener" class="rounded-full border border-white/15 p-2.5 transition hover:border-sky hover:text-sky" aria-label="GitHub">
+          <Icon name="github" size={18} />
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="eyebrow text-white/50">Explore</h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        {nav.map((item) => <li><a href={item.href} class="transition hover:text-sky">{item.label}</a></li>)}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="eyebrow text-white/50">Team</h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        {
+          more.map((item) => (
+            <li>
+              <a href={item.href} class="transition hover:text-sky" {...(item.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="container-page flex flex-col items-center justify-between gap-2 py-6 text-xs text-white/45 sm:flex-row">
+      <p>© {year} Sushi Squad · {site.team}</p>
+      <p class="font-display text-sm tracking-wider text-salmon/80 uppercase">See you at worlds!</p>
+    </div>
+  </div>
+</footer>

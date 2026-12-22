@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout title="Camps" description="Robotics camps run by Sushi Squad 7461.">
+  <PageHero eyebrow="Summer programs" title="Camps" subtitle="No camps are scheduled right now. Follow us on Instagram to hear about the next one first.">
+    <a href={site.links.instagram} target="_blank" rel="noopener" class="btn-primary mt-8">
+      <Icon name="instagram" size={18} /> Follow @sushisquad7461
+    </a>
+  </PageHero>
+</BaseLayout>

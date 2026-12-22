@@ -1,0 +1,102 @@
+---
+import Icon from './Icon.astro';
+import { nav, site } from '../data/site';
+
+const current = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const isActive = (href: string) => !href.includes('#') && href === current;
+---
+
+<header class="sticky top-0 z-50 border-b border-white/10 bg-nori/85 text-white backdrop-blur-lg">
+  <nav class="container-page flex h-16 items-center justify-between gap-6" aria-label="Main">
+    <a href="/" class="group flex items-center gap-3" aria-label="Sushi Squad home">
+      <img src="/tamago.svg" alt="" width="44" height="22" class="h-6 w-auto transition group-hover:-rotate-6" />
+      <span class="font-brand text-xl leading-none tracking-wide">Sushi Squad <span class="text-sky">7461</span></span>
+    </a>
+
+    <ul class="hidden items-center gap-1 md:flex">
+      {
+        nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={[
+                'rounded-full px-3 py-2 text-sm font-medium transition hover:bg-white/10 hover:text-white',
+                isActive(item.href) ? 'text-sky' : 'text-white/75',
+              ]}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a href={site.links.shop} target="_blank" rel="noopener" class="rounded-full px-3 py-2 text-sm font-medium text-white/75 transition hover:bg-white/10 hover:text-white">
+          Shop
+        </a>
+      </li>
+    </ul>
+
+    <div class="hidden md:block">
+      {
+        site.recruiting.open ? (
+          <a href={site.recruiting.formUrl} class="btn-accent px-5 py-2 text-sm">Join us</a>
+        ) : (
+          <a href={site.links.donate} target="_blank" rel="noopener" class="btn-primary px-5 py-2 text-sm">
+            <Icon name="heart" size={16} /> Donate
+          </a>
+        )
+      }
+    </div>
+
+    <button
+      type="button"
+      class="-mr-2 rounded-full p-2 text-white/80 hover:bg-white/10 md:hidden"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      data-menu-toggle
+    >
+      <span class="sr-only">Open menu</span>
+      <Icon name="menu" size={24} class="menu-open" />
+      <Icon name="close" size={24} class="menu-close hidden" />
+    </button>
+  </nav>
+
+  <div id="mobile-menu" class="hidden border-t border-white/10 md:hidden" data-menu>
+    <ul class="container-page flex flex-col gap-1 py-4">
+      {
+        nav.map((item) => (
+          <li>
+            <a href={item.href} class="block rounded-lg px-3 py-3 text-base font-medium text-white/85 hover:bg-white/10">
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a href={site.links.shop} target="_blank" rel="noopener" class="block rounded-lg px-3 py-3 text-base font-medium text-white/85 hover:bg-white/10">Shop</a>
+      </li>
+      <li class="mt-2 flex gap-3 px-3">
+        {site.recruiting.open && <a href={site.recruiting.formUrl} class="btn-accent flex-1">Join us</a>}
+        <a href={site.links.donate} target="_blank" rel="noopener" class="btn-primary flex-1">
+          <Icon name="heart" size={16} /> Donate
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  if (toggle && menu) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.classList.toggle('hidden', !open);
+      toggle.querySelector('.menu-open')?.classList.toggle('hidden', open);
+      toggle.querySelector('.menu-close')?.classList.toggle('hidden', !open);
+    };
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  }
+</script>

@@ -1,0 +1,129 @@
+# Team timeline, shown on /history (newest first).
+#
+#   id:       unique, e.g. 2026 or 2026-offseason
+#   title:    heading shown on the card
+#   year:     the year, used for ordering
+#   offseason: true for offseason entries
+#   awards:   optional list, shown as badges
+#   body:     a short paragraph
+
+- id: 2019
+  title: '2019'
+  year: 2019
+  awards: [Rookie All-Star (District), Rookie All-Star (District Championship), FIRST Championship – Houston]
+  body: >-
+    2019 was our first year existing as a team — as a small community team of 16 students with very
+    little mentorship we struggled a lot, but managed to pull through, winning the Rookie All-Star award
+    at the District and District Championship levels, qualifying to the world championships in Houston.
+
+- id: 2019-offseason
+  title: 2019 Offseason
+  year: 2019
+  offseason: true
+  body: >-
+    The 2019 offseason was a huge rebuilding season — we used it to focus on improving our technical
+    abilities, while also training over 20 new members. We built two offseason robots: Shopping Cart, our
+    in-season robot stripped down to just a drivetrain and a hatch mechanism, which made it to the
+    semifinals at Peak Performance; and Doggo, which made it to finals at Girls Generation and semifinals
+    at Robot Rewind.
+
+- id: 2020
+  title: '2020'
+  year: 2020
+  body: >-
+    While our 2020 season was cut short due to the pandemic, 7461 built our best robot yet, making it to
+    the semifinals at the Glacier Peak district event in week 1.
+
+- id: 2021
+  title: '2021'
+  year: 2021
+  awards: [Imagery Award]
+  body: >-
+    In 2021, our season was virtual; however, we remained busy working on the Infinite Recharge at Home
+    competition, and we made an entry for the Innovation Challenge. We also won the Imagery Award for our
+    Game Design Challenge submission.
+
+- id: 2021-offseason
+  title: 2021 Offseason
+  year: 2021
+  offseason: true
+  body: >-
+    In the 2021 offseason, we gained many new members and worked on improving our skills. We also
+    participated in offseason events such as Bordie Recharge and the PNW Block Party.
+
+- id: 2022
+  title: '2022'
+  year: 2022
+  awards: [Engineering Inspiration, Entrepreneurship Award]
+  body: >-
+    The 2022 season was one of the best seasons yet. During both the Glacier Peak District Event and the
+    Sundome District Event, our robot Tsunami led us to finals as alliance captain. At GPK, the team was
+    awarded Engineering Inspiration, and at Sundome, the team was given the Entrepreneurship Award.
+
+- id: 2022-offseason
+  title: 2022 Offseason
+  year: 2022
+  offseason: true
+  body: >-
+    Our 2022 offseason was the biggest W in the PNW. We gained so many new members and competed at Girls
+    Generation and PNW Block Party. We also raised funds for our team by selling our merch at the Summer
+    and Winter Fests.
+
+- id: 2023
+  title: '2023'
+  year: 2023
+  awards: [Sammamish District Event Winner, Excellence in Engineering, Innovation in Control, FIRST Championship – Galileo Division]
+  body: >-
+    The 2023 season highlighted Team 7461's competitiveness. We won the Sammamish District Event and
+    earned the Excellence in Engineering Award, received the Innovation in Control Award at Sundome, and
+    competed in the Pacific Northwest District Championship and the Galileo Division at the FIRST
+    Championship in Houston.
+
+- id: 2023-offseason
+  title: 2023 Offseason
+  year: 2023
+  offseason: true
+  awards: [Bordie Charged Winner]
+  body: >-
+    Our 2023 offseason built on our team's growth and competitive success across the PNW. We competed at
+    Bordie Charged, where we won the event as the 2nd pick of Alliance 1, and at PNW Block Party, where we
+    advanced to the playoffs as the 1st pick of Alliance 7. Alongside these competitions, the offseason
+    continued to strengthen our team culture and experience heading into the next season.
+
+- id: 2024
+  title: '2024'
+  year: 2024
+  awards: [Dean's List Finalist – Anuj K]
+  body: >-
+    The 2024 season combined solid competition with major individual recognition for Team 7461. We
+    competed at the Bonney Lake and Sammamish District Events, earning district points and valuable
+    playoff experience. Anuj K was recognized as a Dean's List Finalist and advanced to compete at the
+    FIRST Championship, representing our team on the world stage.
+
+- id: 2024-offseason
+  title: 2024 Offseason
+  year: 2024
+  offseason: true
+  body: >-
+    Our 2024 offseason focused on continued competition and preparation for the upcoming season. At
+    Bordie in Show, Team 7461 competed in the playoffs as the 2nd pick of Alliance 2, gaining valuable
+    match experience and testing new strategies against strong PNW teams.
+
+- id: 2025
+  title: '2025'
+  year: 2025
+  awards: [Gracious Professionalism Award]
+  body: >-
+    This year, we rebuilt nearly 50% of our member base. We formally joined the Bellevue Alliance and
+    expanded our outreach effort, starting our very first CAD reviews with a team all the way from
+    California. Our impact even went international, as we were featured on a Mexican team's podcast!
+    This year we were also honored with the Gracious Professionalism Award.
+
+- id: 2025-offseason
+  title: 2025 Offseason
+  year: 2025
+  offseason: true
+  body: >-
+    Our 2025 offseason focused on competition and preparation for the upcoming season. We competed at
+    Bordie at Sea and then at Washington Girls Generation, where we advanced to the playoffs as the 2nd
+    pick of Alliance 3, gaining valuable match experience.

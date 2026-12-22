@@ -1,0 +1,20 @@
+---
+/** Dark title band used at the top of inner pages. */
+interface Props {
+  title: string;
+  eyebrow?: string;
+  subtitle?: string;
+}
+const { title, eyebrow, subtitle } = Astro.props;
+---
+
+<section class="relative overflow-hidden bg-nori text-white">
+  <div class="pointer-events-none absolute -top-24 -right-24 size-96 rounded-full bg-sky/20 blur-3xl"></div>
+  <div class="pointer-events-none absolute -bottom-32 left-10 size-80 rounded-full bg-salmon/15 blur-3xl"></div>
+  <div class="container-page relative py-16 sm:py-20">
+    {eyebrow && <p class="eyebrow text-sky">{eyebrow}</p>}
+    <h1 class="mt-3 text-5xl font-bold uppercase sm:text-6xl">{title}</h1>
+    {subtitle && <p class="mt-4 max-w-2xl text-lg text-white/70">{subtitle}</p>}
+    <slot />
+  </div>
+</section>
