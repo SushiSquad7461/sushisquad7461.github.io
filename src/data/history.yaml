@@ -1,4 +1,5 @@
-# Team timeline, shown on /history (newest first).
+# Team timeline, shown on /history (sorted by year, so order here doesn't matter).
+# Event results and awards are from The Blue Alliance: https://www.thebluealliance.com/team/7461
 #
 #   id:       unique, e.g. 2026 or 2026-offseason
 #   title:    heading shown on the card
@@ -10,11 +11,13 @@
 - id: 2019
   title: '2019'
   year: 2019
-  awards: [Rookie All-Star (District), Rookie All-Star (District Championship), FIRST Championship – Houston]
+  awards: [Rookie All-Star Award, Highest Rookie Seed, Rookie Inspiration Award, FIRST Championship – Hopper Division]
   body: >-
-    2019 was our first year existing as a team — as a small community team of 16 students with very
-    little mentorship we struggled a lot, but managed to pull through, winning the Rookie All-Star award
-    at the District and District Championship levels, qualifying to the world championships in Houston.
+    2019 was our first year as a team. As a small community team of 16 students with very little
+    mentorship we struggled a lot, but managed to pull through. At the Auburn Mountainview district event
+    we won the Rookie All-Star Award and Highest Rookie Seed, and at Glacier Peak we won the Rookie
+    Inspiration Award. In our very first season we made it to the FIRST Championship in Houston,
+    competing in the Hopper Division.
 
 - id: 2019-offseason
   title: 2019 Offseason
@@ -24,24 +27,27 @@
     The 2019 offseason was a huge rebuilding season — we used it to focus on improving our technical
     abilities, while also training over 20 new members. We built two offseason robots: Shopping Cart, our
     in-season robot stripped down to just a drivetrain and a hatch mechanism, which made it to the
-    semifinals at Peak Performance; and Doggo, which made it to finals at Girls Generation and semifinals
-    at Robot Rewind.
+    semifinals at Peak Performance as the 3rd pick of Alliance 3; and Doggo, which made it to the finals at
+    Washington Girls' Generation as the 2nd pick of Alliance 1, and also competed at Robot Rewind.
 
 - id: 2020
   title: '2020'
   year: 2020
   body: >-
-    While our 2020 season was cut short due to the pandemic, 7461 built our best robot yet, making it to
-    the semifinals at the Glacier Peak district event in week 1.
+    In 2020, 7461 built our best robot yet. At the Glacier Peak district event in week 1, we reached the
+    semifinals as the 2nd pick of Alliance 5. Our season was then cut short by the pandemic, and our
+    second event at SunDome was cancelled.
 
 - id: 2021
   title: '2021'
   year: 2021
-  awards: [Imagery Award]
+  awards: [Imagery Award, FIRST Dean's List Award – Eric Z]
   body: >-
     In 2021, our season was virtual; however, we remained busy working on the Infinite Recharge at Home
-    competition, and we made an entry for the Innovation Challenge. We also won the Imagery Award for our
-    Game Design Challenge submission.
+    challenge, and we made an entry for the Innovation Challenge. We won the Imagery Award for our Game
+    Design Challenge submission. Eric Z was named a Pacific Northwest Dean's List Finalist and went on to
+    win the FIRST Dean's List Award at the Championship, one of the highest honors a student can earn in
+    FIRST.
 
 - id: 2021-offseason
   title: 2021 Offseason
@@ -54,30 +60,32 @@
 - id: 2022
   title: '2022'
   year: 2022
-  awards: [Engineering Inspiration, Entrepreneurship Award]
+  awards: [District Engineering Inspiration Award, Entrepreneurship Award, Glacier Peak Finalist, SunDome Finalist]
   body: >-
-    The 2022 season was one of the best seasons yet. During both the Glacier Peak District Event and the
-    Sundome District Event, our robot Tsunami led us to finals as alliance captain. At GPK, the team was
-    awarded Engineering Inspiration, and at Sundome, the team was given the Entrepreneurship Award.
+    The 2022 season was one of our best yet. Our robot Tsunami ranked 2nd at the Glacier Peak District
+    Event and 3rd at the SunDome District Event, and led us to the finals as captain of Alliance 2 at both.
+    At Glacier Peak, the team was awarded the District Engineering Inspiration Award, and at SunDome, we
+    won the Entrepreneurship Award. We finished the season at the Pacific Northwest District Championship.
 
 - id: 2022-offseason
   title: 2022 Offseason
   year: 2022
   offseason: true
   body: >-
-    Our 2022 offseason was the biggest W in the PNW. We gained so many new members and competed at Girls
-    Generation and PNW Block Party. We also raised funds for our team by selling our merch at the Summer
-    and Winter Fests.
+    Our 2022 offseason was the biggest W in the PNW. We gained so many new members and competed at
+    Washington Girls' Generation and PNW Block Party, where we reached the quarterfinals as the 1st pick of
+    Alliance 8. We also raised funds for our team by selling our merch at the Summer and Winter Fests.
 
 - id: 2023
   title: '2023'
   year: 2023
-  awards: [Sammamish District Event Winner, Excellence in Engineering, Innovation in Control, FIRST Championship – Galileo Division]
+  awards: [Sammamish District Event Winner, Excellence in Engineering Award, Innovation in Control Award, FIRST Championship – Galileo Division]
   body: >-
-    The 2023 season highlighted Team 7461's competitiveness. We won the Sammamish District Event and
-    earned the Excellence in Engineering Award, received the Innovation in Control Award at Sundome, and
-    competed in the Pacific Northwest District Championship and the Galileo Division at the FIRST
-    Championship in Houston.
+    The 2023 season highlighted Team 7461's competitiveness. We received the Innovation in Control Award
+    at SunDome, then ranked 3rd at the Sammamish District Event and won it as the 1st pick of Alliance 1,
+    along with the Excellence in Engineering Award. We made the playoffs at the Pacific Northwest District
+    Championship as the 1st pick of Alliance 2, and at the FIRST Championship in Houston we made the
+    Galileo Division playoffs as the 2nd pick of Alliance 3.
 
 - id: 2023-offseason
   title: 2023 Offseason
@@ -96,28 +104,30 @@
   awards: [Dean's List Finalist – Anuj K]
   body: >-
     The 2024 season combined solid competition with major individual recognition for Team 7461. We
-    competed at the Bonney Lake and Sammamish District Events, earning district points and valuable
-    playoff experience. Anuj K was recognized as a Dean's List Finalist and advanced to compete at the
-    FIRST Championship, representing our team on the world stage.
+    competed at the Bonney Lake District Event, where we made the playoffs as the 2nd pick of Alliance 3,
+    and at the Sammamish District Event. Anuj K was named a Dean's List Semi-Finalist at Sammamish and then
+    a Dean's List Finalist at the Pacific Northwest District Championship, representing our team at the
+    FIRST Championship.
 
 - id: 2024-offseason
   title: 2024 Offseason
   year: 2024
   offseason: true
   body: >-
-    Our 2024 offseason focused on continued competition and preparation for the upcoming season. At
-    Bordie in Show, Team 7461 competed in the playoffs as the 2nd pick of Alliance 2, gaining valuable
-    match experience and testing new strategies against strong PNW teams.
+    Our 2024 offseason focused on continued competition and preparation for the upcoming season. We
+    competed at PNW Block Party in September, and at Bordie In Show we made the playoffs as the 2nd pick of
+    Alliance 2, gaining valuable match experience and testing new strategies against strong PNW teams.
 
 - id: 2025
   title: '2025'
   year: 2025
-  awards: [Gracious Professionalism Award]
+  awards: [Gracious Professionalism Award, Dean's List Semi-Finalist – Aadarsh R]
   body: >-
     This year, we rebuilt nearly 50% of our member base. We formally joined the Bellevue Alliance and
     expanded our outreach effort, starting our very first CAD reviews with a team all the way from
-    California. Our impact even went international, as we were featured on a Mexican team's podcast!
-    This year we were also honored with the Gracious Professionalism Award.
+    California. Our impact even went international, as we were featured on a Mexican team's podcast! We
+    won the Gracious Professionalism Award at Glacier Peak, and at Bonney Lake we ranked 8th and led
+    Alliance 5 into the playoffs as captain. Aadarsh R was named a Dean's List Semi-Finalist.
 
 - id: 2025-offseason
   title: 2025 Offseason
@@ -125,5 +135,25 @@
   offseason: true
   body: >-
     Our 2025 offseason focused on competition and preparation for the upcoming season. We competed at
-    Bordie at Sea and then at Washington Girls Generation, where we advanced to the playoffs as the 2nd
+    Bordie at Sea and then at Washington Girls' Generation, where we advanced to the playoffs as the 2nd
     pick of Alliance 3, gaining valuable match experience.
+
+- id: 2026
+  title: '2026'
+  year: 2026
+  awards: [FIRST Leadership Award Semi-Finalist – Akhil P]
+  body: >-
+    In 2026, our swerve-drive robot used two Limelight cameras to track its position on the field, and a
+    shooter with an adjustable hood that picked its speed and angle from the distance to the hub. We
+    captained our own alliance at both of our district events: Alliance 8 at Bonney Lake, where we ranked
+    13th, and Alliance 7 at Sammamish, where we ranked 11th. Akhil P was named a FIRST Leadership Award
+    Semi-Finalist.
+
+- id: 2026-offseason
+  title: 2026 Offseason
+  year: 2026
+  offseason: true
+  body: >-
+    In the 2026 offseason, we ranked 10th at Bordie Through Time and captained Alliance 7 into the fourth
+    round of the playoffs. At Washington Girls' Generation, we again reached the fourth round, this time
+    as the 2nd pick of Alliance 5.
