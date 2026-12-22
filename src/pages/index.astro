@@ -2,44 +2,64 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import Gallery from '../components/Gallery.astro';
 import Sponsors from '../components/Sponsors.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
 
-import heroRobot from '../assets/photos/shiro-saba-match.jpg';
 import teamRocket from '../assets/photos/2026-team-rocket-engine.jpg';
-import teamHangar from '../assets/photos/2026-team-hangar.jpg';
-import outreachTent from '../assets/photos/2026-outreach-tent.jpg';
 import match2026 from '../assets/photos/2026-match.jpg';
+import outreachTent from '../assets/photos/2026-outreach-tent.jpg';
 import robotArt from '../assets/photos/2026-robot-art.jpg';
+import teamHangar from '../assets/photos/2026-team-hangar.jpg';
 import pitTeam from '../assets/photos/2026-pit-team.jpg';
-import teamDinner from '../assets/photos/2026-team-dinner.jpg';
+import shiroSabaMatch from '../assets/photos/shiro-saba-match.jpg';
 import robotDisplay from '../assets/photos/2026-robot-display.jpg';
 import team1 from '../assets/photos/team-1.jpg';
-import team2 from '../assets/photos/team-2.jpg';
-import team3 from '../assets/photos/team-3.jpg';
 import team4 from '../assets/photos/team-4.jpg';
 import team5 from '../assets/photos/team-5.jpg';
-import team6 from '../assets/photos/team-6.jpg';
 import team7 from '../assets/photos/team-7.jpg';
+
+// What the team does, each shown with a photo. Keep these short.
+const work = [
+  {
+    title: 'We build',
+    text: "Every season we design, build and program a new robot from scratch for that year's game.",
+    src: team4,
+    alt: 'Students wiring the robot',
+  },
+  {
+    title: 'We compete',
+    text: 'We play at district events across Washington, and have twice made it to the FIRST Championship.',
+    src: match2026,
+    alt: 'Shiro Saba, our 2026 robot, picking up balls during a match',
+  },
+  {
+    title: 'We share',
+    text: 'We bring our robots to community events so kids and families can see them up close and get into STEM.',
+    src: outreachTent,
+    alt: 'Visitors at the Sushi Squad tent at an outreach event',
+  },
+];
+
+// Awards and milestones, oldest first. Full details live in src/data/history.yaml.
+const highlights = [
+  { year: 2019, text: 'Rookie All-Star Award in our first season' },
+  { year: 2019, text: 'FIRST Championship, Hopper Division' },
+  { year: 2021, text: "FIRST Dean's List Award winner" },
+  { year: 2023, text: 'Sammamish district event winner' },
+  { year: 2023, text: 'FIRST Championship, Galileo Division' },
+  { year: 2025, text: 'Gracious Professionalism Award' },
+];
 
 // Newest first. The 2026 photos came from the team's website group chat.
 const photos = [
-  { src: teamRocket, alt: 'The team with our 2026 robot and team 1983\'s robot next to a rocket engine' },
-  { src: match2026, alt: 'Shiro Saba picking up balls during a match' },
-  { src: outreachTent, alt: 'Visitors at the Sushi Squad tent at an outreach event' },
   { src: robotArt, alt: 'The hand-painted side panel of Shiro Saba, our 2026 robot' },
   { src: teamHangar, alt: 'Team members in front of an aircraft hangar at an outreach event' },
+  { src: shiroSabaMatch, alt: 'Shiro Saba on the field during a match' },
   { src: pitTeam, alt: 'Team members talking in the Sushi Squad pit' },
   { src: robotDisplay, alt: 'Shiro Saba on display under a "For the benefit of Earth" mural' },
-  { src: teamDinner, alt: 'The team out for dinner together' },
-  { src: team5, alt: 'Sushi Squad team photo with the robot' },
+  { src: team5, alt: 'Sushi Squad team photo with an earlier robot' },
   { src: team1, alt: 'Team members watching matches from the stands' },
-  { src: team2, alt: 'A team member working on the robot in the pit' },
-  { src: team3, alt: 'Team members in Sushi Squad hoodies in the pit' },
-  { src: team4, alt: 'Students wiring the robot' },
-  { src: team6, alt: 'The 7461 robot on the competition field' },
   { src: team7, alt: 'The Sushi Squad pit booth at a competition' },
 ];
 
@@ -52,54 +72,133 @@ const contacts = [
 ---
 
 <BaseLayout>
-  <PageHero title="Sushi Squad 7461" subtitle="A community FIRST Robotics Competition team based in Redmond, WA" size="full">
-    <div class="mt-10 grid items-center gap-10 lg:mt-12 lg:grid-cols-[1fr_1.15fr]">
-      <div class="order-2 flex flex-wrap justify-center gap-4 lg:order-1 lg:flex-col lg:items-center">
+  <PageHero title="Sushi Squad 7461" titleLines={['Sushi Squad', '7461']} size="full">
+    <div slot="beside">
+      <p class="text-2xl leading-snug text-ink sm:text-3xl lg:text-[1.65rem]">
+        A student-led FIRST Robotics Competition team from Redmond, Washington.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-4 lg:justify-end">
         <a href="#about" class="btn">Learn more</a>
         <a href={site.links.donate} target="_blank" rel="noopener" class="btn">Donate</a>
         {site.recruiting.open && <a href={site.recruiting.formUrl} class="btn-solid">Join us!</a>}
       </div>
-      <Image
-        src={heroRobot}
-        alt="Shiro Saba, our 2026 robot, on the field during a match"
-        width={1000}
-        widths={[480, 720, 1000]}
-        sizes="(min-width: 1024px) 560px, 90vw"
-        class="order-1 aspect-[6/5] w-full rounded-[3rem] object-cover lg:order-2 lg:rounded-[4rem]"
-        loading="eager"
-        fetchpriority="high"
-      />
     </div>
+    <Image
+      src={teamRocket}
+      alt="The Sushi Squad team with our 2026 robot and team 1983's robot next to a rocket engine"
+      width={2000}
+      widths={[640, 1100, 1600, 2000]}
+      sizes="(min-width: 1152px) 1088px, 92vw"
+      class="mt-12 aspect-[4/3] w-full rounded-[2.5rem] object-cover object-[center_80%] shadow-[0_0_0_6px_var(--color-sakura)] sm:aspect-[16/9] lg:mt-14 lg:rounded-[3.5rem]"
+      loading="eager"
+      fetchpriority="high"
+    />
   </PageHero>
 
-  <!-- ABOUT: on the sushi pattern, with the original's rounded corner and sky edge -->
+  <!-- ABOUT: the most important section, so it gets the most room -->
   <div class="bg-white">
-    <section id="about" class="about-curve bg-sushi pt-20 pb-24 sm:pt-28 sm:pb-32">
-      <div class="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-        <div>
-          <h2 class="text-5xl">About Us</h2>
-          <p class="mt-6 text-xl">
-            FRC Team 7461 is a high school robotics team based in Redmond, Washington. Each year, we compete in the
-            FIRST Robotics Competition, in which teams of 10 to 100 students build a robot to compete in a game that
-            changes each year. Our team, which includes members from five different schools, is largely student led,
-            and depends on donations and sponsorships to keep running.
-          </p>
-          <p class="mt-5 text-xl text-white/60">
-            Membership is open to all students in the greater Redmond area.
-            {site.recruiting.open ? ' Applications are open now!' : ` ${site.recruiting.closedMessage}`}
-            {' '}Contact us <a href={`mailto:${site.email.general}`} class="text-sky underline-offset-4 hover:underline">here</a> with any questions.
-          </p>
-          {site.recruiting.open && <a href={site.recruiting.formUrl} class="btn-solid mt-8">Apply to join</a>}
-          <p class="mt-8">
-            <a href="/history" class="text-xl text-sky underline-offset-4 hover:underline">Read our history and awards</a>
-          </p>
+    <section id="about" class="about-curve bg-black pt-24 pb-28 sm:pt-32 sm:pb-36">
+      <div class="container-page">
+        <div class="grid gap-16 lg:grid-cols-[1.35fr_1fr] lg:gap-20">
+          <div>
+            <h2 class="text-6xl sm:text-7xl lg:text-8xl">About us</h2>
+            <p class="mt-8 max-w-[36ch] text-2xl leading-snug sm:text-[1.75rem]">
+              FRC Team 7461 is a high school robotics team based in Redmond, Washington. Each year we compete in the
+              FIRST Robotics Competition, where teams of 10 to 100 students build a robot for a game that changes every
+              season.
+            </p>
+            <p class="mt-6 max-w-[52ch] text-xl text-white/70">
+              Our members come from five different schools. The team is largely student led and runs on donations and
+              sponsorships. Membership is open to all students in the greater Redmond area.
+              {site.recruiting.open ? ' Applications are open now!' : ` ${site.recruiting.closedMessage}`}
+            </p>
+            <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+              {site.recruiting.open && <a href={site.recruiting.formUrl} class="btn-solid">Apply to join</a>}
+              <a href="#contact" class="btn">Get in touch</a>
+              <a href="/history" class="text-xl text-sky underline-offset-4 hover:underline">Read our full history</a>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-3xl sm:text-4xl">Highlights</h3>
+            <ul class="mt-6 border-t border-white/20">
+              {
+                highlights.map((h) => (
+                  <li class="flex items-baseline gap-5 border-b border-white/20 py-4">
+                    <span class="w-14 shrink-0 font-brand text-2xl text-sky">{h.year}</span>
+                    <span class="text-xl">{h.text}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
         </div>
-        <Gallery images={photos} label="Photos of the team" />
+
+        <!-- What we do -->
+        <ul class="mt-24 grid gap-10 md:grid-cols-3 md:gap-6 lg:gap-8">
+          {
+            work.map((w) => (
+              <li>
+                <Image
+                  src={w.src}
+                  alt={w.alt}
+                  width={800}
+                  widths={[400, 600, 800]}
+                  sizes="(min-width: 768px) 33vw, 92vw"
+                  class="aspect-[4/5] w-full rounded-[2rem] object-cover"
+                />
+                <h3 class="mt-6 text-3xl sm:text-4xl">{w.title}</h3>
+                <p class="mt-3 text-xl text-white/75">{w.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+
+        <!-- More photos -->
+        <ul class="mt-20 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4" aria-label="More photos of the team">
+          {
+            photos.map((p) => (
+              <li>
+                <Image
+                  src={p.src}
+                  alt={p.alt}
+                  width={600}
+                  widths={[300, 450, 600]}
+                  sizes="(min-width: 1024px) 270px, 46vw"
+                  class="aspect-square w-full rounded-2xl object-cover"
+                />
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTACT: above sponsors, since reaching us matters more -->
+    <section id="contact" class="py-20 text-center text-ink sm:py-28">
+      <div class="container-page">
+        <h2 class="text-5xl sm:text-6xl">Contact us</h2>
+        <p class="mt-4 text-xl text-slate">Send us a message or check out our socials!</p>
+        <ul class="mt-12 flex flex-wrap justify-center gap-x-12 gap-y-10">
+          {
+            contacts.map((c) => (
+              <li>
+                <a href={c.href} class="group flex flex-col items-center gap-3" {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>
+                  <span class="grid size-20 place-items-center rounded-full bg-black text-sky transition group-hover:bg-sky group-hover:text-black">
+                    <Icon name={c.icon} size={32} />
+                  </span>
+                  <span class="text-2xl leading-none">{c.label}</span>
+                  <span class="text-slate">{c.detail}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </section>
 
     <!-- SPONSORS -->
-    <section id="sponsors" class="py-20 text-ink sm:py-28">
+    <section id="sponsors" class="border-t-2 border-ink/10 py-20 text-ink sm:py-28">
       <!-- Old links pointed at #portfolio; keep that anchor working. -->
       <span id="portfolio" aria-hidden="true"></span>
       <div class="container-page">
@@ -119,29 +218,6 @@ const contacts = [
         </p>
       </div>
     </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="border-t-2 border-ink/10 py-20 text-center text-ink sm:py-24">
-      <div class="container-page">
-        <h2 class="text-5xl">Contact Us</h2>
-        <p class="mt-4 text-xl text-slate">Send us a message or check out our socials!</p>
-        <ul class="mt-10 flex flex-wrap justify-center gap-x-10 gap-y-8">
-          {
-            contacts.map((c) => (
-              <li>
-                <a href={c.href} class="group flex flex-col items-center gap-3" {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>
-                  <span class="grid size-16 place-items-center rounded-full bg-black text-sky transition group-hover:bg-sky group-hover:text-black">
-                    <Icon name={c.icon} size={28} />
-                  </span>
-                  <span class="text-xl leading-none">{c.label}</span>
-                  <span class="text-slate">{c.detail}</span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </section>
   </div>
 </BaseLayout>
 
@@ -149,11 +225,11 @@ const contacts = [
   /* The About section's rounded bottom-right corner and sky edge from the original site. */
   .about-curve {
     border-bottom: 10px solid var(--color-sky);
-    border-bottom-right-radius: 18% 30%;
+    border-bottom-right-radius: 12% 6%;
   }
   @media (max-width: 639px) {
     .about-curve {
-      border-bottom-right-radius: 30% 8%;
+      border-bottom-right-radius: 30% 3%;
     }
   }
 </style>
